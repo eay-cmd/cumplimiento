@@ -106,7 +106,23 @@ export default function Norms() {
                                         </span>
                                     </td>
                                     <td>{new Date(norm.fecha_vigencia).toLocaleDateString()}</td>
-                                    <td>{norm.estado}</td>
+                                    <td>
+                                        <span style={{
+                                            padding: '0.25rem 0.75rem',
+                                            borderRadius: '999px',
+                                            fontSize: '0.75rem',
+                                            fontWeight: '600',
+                                            display: 'inline-block',
+                                            background: norm.estado === 'Nueva' ? '#d1fae5' :
+                                                norm.estado === 'Cerrada' ? '#f3f4f6' :
+                                                    norm.estado === 'Desestimada' ? '#fef9c3' : '#dbeafe',
+                                            color: norm.estado === 'Nueva' ? '#065f46' :
+                                                norm.estado === 'Cerrada' ? '#1f2937' :
+                                                    norm.estado === 'Desestimada' ? '#854d0e' : '#1e40af'
+                                        }}>
+                                            {norm.estado}
+                                        </span>
+                                    </td>
                                     <td>
                                         {norm.archivo_principal_url || norm.anexos?.length > 0 ? (
                                             <button
