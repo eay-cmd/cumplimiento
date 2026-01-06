@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 import * as XLSX from 'xlsx';
 import { List, Calendar as CalIcon, BarChart2, Download, Edit, Plus, ChevronDown, ChevronRight, Search } from 'lucide-react';
 import TaskCalendar from '../components/TaskCalendar';
@@ -19,7 +19,7 @@ export default function Tasks() {
 
     const fetchTasks = async () => {
         try {
-            const response = await axios.get('http://localhost:8000/tasks/');
+            const response = await api.get('/tasks/');
             setTasks(response.data);
             // Default expand all
             // We can do this after grouping, or just init as empty object and treat missing key as collapsed or expanded?

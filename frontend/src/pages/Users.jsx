@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 import { Plus, Trash, Edit } from 'lucide-react';
 
 export default function Users() {
@@ -10,7 +10,7 @@ export default function Users() {
 
     const fetchUsers = async () => {
         try {
-            const response = await axios.get('http://localhost:8000/users/');
+            const response = await api.get('/users/');
             setUsers(response.data);
         } catch (error) {
             console.error("Error fetching users", error);
@@ -28,9 +28,9 @@ export default function Users() {
                 // Update logic
                 const { password, ...updateData } = formData;
                 if (password) updateData.password = password; // Only send if changed
-                await axios.put(`http://localhost:8000/users/${editingId}`, updateData);
+                await api.put(`/users/${editingId}`, updateData);
             } else {
-                await axios.post('http://localhost:8000/users/', formData);
+                await api.post('/users/', formData);
             }
             setShowModal(false);
             setEditingId(null);
@@ -44,7 +44,7 @@ export default function Users() {
     const handleDelete = async (id) => {
         if (!confirm("¿Eliminar usuario?")) return;
         try {
-            await axios.delete(`http://localhost:8000/users/${id}`);
+            await api.delete(`/users/${id}`);
             fetchUsers();
         } catch (error) {
             alert("Error al eliminar");

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 import { Plus, Search, FileText, Edit } from 'lucide-react';
 import NormForm from '../components/NormForm';
 import NormEditModal from '../components/NormEditModal';
@@ -16,7 +16,7 @@ export default function Norms() {
 
     const fetchNorms = async () => {
         try {
-            const response = await axios.get('http://localhost:8000/norms/');
+            const response = await api.get('/norms/');
             setNorms(response.data);
         } catch (error) {
             console.error("Error fetching norms", error);
@@ -34,7 +34,7 @@ export default function Norms() {
             formData.append('state', newState);
             if (motivo) formData.append('motivo', motivo);
 
-            await axios.put(`http://localhost:8000/norms/${norm.id}/state`, formData);
+            await api.put(`/norms/${norm.id}/state`, formData);
             fetchNorms();
         } catch (error) {
             alert("Error: " + (error.response?.data?.detail || error.message));

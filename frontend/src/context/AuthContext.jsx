@@ -1,5 +1,5 @@
 import { createContext, useState, useEffect, useContext } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 import { jwtDecode } from "jwt-decode";
 
 const AuthContext = createContext();
@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
 
     // Set default axios header
     if (token) {
-        axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+        api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
     }
 
     useEffect(() => {
@@ -27,7 +27,7 @@ export const AuthProvider = ({ children }) => {
         setLoading(false);
 
         // Interceptor for 401
-        const interceptor = axios.interceptors.response.use(
+        const interceptor = api.interceptors.response.use(
             response => response,
             error => {
                 if (error.response && error.response.status === 401) {
@@ -38,7 +38,7 @@ export const AuthProvider = ({ children }) => {
         );
 
         return () => {
-            axios.interceptors.response.eject(interceptor);
+            api.interceptors.response.eject(interceptor);
         };
     }, [token]);
 
@@ -48,14 +48,14 @@ export const AuthProvider = ({ children }) => {
             params.append('username', username);
             params.append('password', password);
 
-            const response = await axios.post('http://localhost:8000/token', params, {
+            const response = await api.post('/token', params, {
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
             });
             const access_token = response.data.access_token;
 
             localStorage.setItem('token', access_token);
             setToken(access_token);
-            axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
+            api.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
             return true;
         } catch (error) {
             console.error("Login failed", error);
@@ -67,7 +67,7 @@ export const AuthProvider = ({ children }) => {
         localStorage.removeItem('token');
         setToken(null);
         setUser(null);
-        delete axios.defaults.headers.common['Authorization'];
+        delete api.defaults.headers.common['Authorization'];
     };
 
     return (

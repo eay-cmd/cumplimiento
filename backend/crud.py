@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session, joinedload
-from . import models, schemas, security
+from datetime import datetime
+import models, schemas, security
 
 def get_user(db: Session, user_id: int):
     return db.query(models.User).filter(models.User.id == user_id).first()
@@ -297,4 +298,27 @@ def set_system_setting(db: Session, key: str, value: str):
     db.commit()
     db.refresh(setting)
     return setting
+
+
+def create_access_log(db: Session, user_id: int, ip_address: str):
+    db_log = models.AccessLog(
+        usuario_id=user_id,
+        ip_address=ip_address
+    )
+    db.add(db_log)
+    db.commit()
+    db.refresh(db_log)
+    return db_log
+
+
+def get_access_logs(db: Session, start_date: datetime = None, end_date: datetime = None, skip: int = 0, limit: int = 100):
+    query = db.query(models.AccessLog).options(joinedload(models.AccessLog.usuario))
+    
+    if start_date:
+        query = query.filter(models.AccessLog.fecha >= start_date)
+    if end_date:
+        query = query.filter(models.AccessLog.fecha <= end_date)
+        
+    # Order by newest first
+    return query.order_by(models.AccessLog.fecha.desc()).offset(skip).limit(limit).all()
 

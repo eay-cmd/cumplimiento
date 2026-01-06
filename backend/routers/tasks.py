@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
 from sqlalchemy.orm import Session
 from typing import List, Optional
-from .. import crud, models, schemas, database, auth, utils
+import crud, models, schemas, database, auth, utils
 
 router = APIRouter(
     prefix="/tasks",

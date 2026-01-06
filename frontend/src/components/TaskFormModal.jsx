@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 
 export default function TaskFormModal({ onClose, onSuccess }) {
     const [norms, setNorms] = useState([]);
@@ -17,11 +17,11 @@ export default function TaskFormModal({ onClose, onSuccess }) {
         const fetchData = async () => {
             try {
                 // Req 8: Solo normas "Nueva"
-                const normsRes = await axios.get('http://localhost:8000/norms/');
+                const normsRes = await api.get('/norms/');
                 const newNorms = normsRes.data.filter(n => n.estado === 'Nueva');
                 setNorms(newNorms);
 
-                const usersRes = await axios.get('http://localhost:8000/users/');
+                const usersRes = await api.get('/users/');
                 const filteredUsers = usersRes.data.filter(u => u.role_name !== 'admin');
                 setUsers(filteredUsers);
             } catch (error) {
@@ -41,7 +41,7 @@ export default function TaskFormModal({ onClose, onSuccess }) {
             // For simplicity: Create a Cronograma for this task-norm relation automatically.
 
             // POST /tasks/cronogramas
-            const cronoRes = await axios.post('http://localhost:8000/tasks/cronogramas', {
+            const cronoRes = await api.post('/tasks/cronogramas', {
                 descripcion: "Cronograma para " + formData.descripcion,
                 norma_id: parseInt(formData.norma_id)
             });
@@ -49,7 +49,7 @@ export default function TaskFormModal({ onClose, onSuccess }) {
             const cronograma_id = cronoRes.data.id;
 
             // 2. Create Task
-            await axios.post('http://localhost:8000/tasks/', {
+            await api.post('/tasks/', {
                 descripcion: formData.descripcion,
                 fecha_inicio: formData.fecha_inicio,
                 fecha_fin: formData.fecha_fin,

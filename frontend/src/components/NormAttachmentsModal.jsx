@@ -15,7 +15,7 @@ export default function NormAttachmentsModal({ norm, onClose }) {
 
     const downloadFile = (url, filename) => {
         // Open in new tab to view/download
-        window.open(`http://localhost:8000/uploads/${url}`, '_blank');
+        window.open(`/uploads/${url}`, '_blank');
     };
 
     return (

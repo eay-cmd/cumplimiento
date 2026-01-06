@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 
 export default function NormEditModal({ norm, onClose, onSuccess }) {
     const [formData, setFormData] = useState({
@@ -18,14 +18,14 @@ export default function NormEditModal({ norm, onClose, onSuccess }) {
             data.append('nombre', formData.nombre);
             data.append('texto', formData.texto);
 
-            await axios.put(`http://localhost:8000/norms/${norm.id}`, data);
+            await api.put(`/norms/${norm.id}`, data);
 
             // Separate call for state if changed
             if (formData.estado !== norm.estado) {
                 const stateData = new FormData();
                 stateData.append('state', formData.estado);
                 if (formData.motivo) stateData.append('motivo', formData.motivo);
-                await axios.put(`http://localhost:8000/norms/${norm.id}/state`, stateData);
+                await api.put(`/norms/${norm.id}/state`, stateData);
             }
 
             alert("Norma actualizada");

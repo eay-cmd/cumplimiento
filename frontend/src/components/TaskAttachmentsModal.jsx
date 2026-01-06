@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 import { Download, X } from 'lucide-react';
 
 export default function TaskAttachmentsModal({ task, onClose }) {
@@ -11,7 +11,7 @@ export default function TaskAttachmentsModal({ task, onClose }) {
             try {
                 // Fetch full task to get deep relationships (cronograma -> norma -> anexos)
                 // The backend get_task was updated to include these.
-                const res = await axios.get(`http://localhost:8000/tasks/${task.id}`);
+                const res = await api.get(`/tasks/${task.id}`);
                 const fullTask = res.data;
 
                 // Extract attachments from the norma associated with this task
@@ -36,7 +36,7 @@ export default function TaskAttachmentsModal({ task, onClose }) {
     }, [task]);
 
     const downloadFile = (url, filename) => {
-        window.open(`http://localhost:8000/uploads/${url}`, '_blank');
+        window.open(`/uploads/${url}`, '_blank');
     };
 
     return (

@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, FileText, CheckSquare, LogOut, Users, Settings } from 'lucide-react';
+import { LayoutDashboard, FileText, CheckSquare, LogOut, Users, Settings, History } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 
@@ -14,6 +14,7 @@ export default function Sidebar() {
 
     if (user?.role === 'admin') {
         navItems.push({ to: '/users', icon: Users, label: 'Usuarios' });
+        navItems.push({ to: '/access-logs', icon: History, label: 'Bitácora' });
         navItems.push({ to: '/settings', icon: Settings, label: 'Configuración' });
     }
 

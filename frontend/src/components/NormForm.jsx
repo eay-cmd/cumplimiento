@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 
 export default function NormForm({ onSuccess, onClose }) {
     const [formData, setFormData] = useState({
@@ -29,7 +29,7 @@ export default function NormForm({ onSuccess, onClose }) {
             Object.keys(formData).forEach(key => data.append(key, formData[key]));
             if (file) data.append('file', file);
 
-            await axios.post('http://localhost:8000/norms/', data, {
+            await api.post('/norms/', data, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
             onSuccess();

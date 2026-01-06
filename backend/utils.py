@@ -3,7 +3,7 @@ import os
 from fastapi import UploadFile
 from datetime import datetime
 
-UPLOAD_DIR = "/Users/edgardarevalo/Proyectos/cumplimiento/uploads"
+UPLOAD_DIR = "uploads"
 
 if not os.path.exists(UPLOAD_DIR):
     os.makedirs(UPLOAD_DIR)

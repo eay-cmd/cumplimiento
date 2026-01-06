@@ -7,6 +7,7 @@ import Norms from './pages/Norms';
 import Tasks from './pages/Tasks';
 import UsersPage from './pages/Users';
 import Settings from './pages/Settings';
+import AccessLogs from './pages/AccessLogs';
 
 // Protected Route Component
 const ProtectedRoute = ({ children, roles }) => {
@@ -33,6 +34,7 @@ function AppRoutes() {
         <Route path="tasks" element={<Tasks />} />
         <Route path="tasks" element={<Tasks />} />
         <Route path="users" element={<ProtectedRoute roles={['admin']}><UsersPage /></ProtectedRoute>} />
+        <Route path="access-logs" element={<ProtectedRoute roles={['admin']}><AccessLogs /></ProtectedRoute>} />
         <Route path="settings" element={<ProtectedRoute roles={['admin']}><Settings /></ProtectedRoute>} />
       </Route>
     </Routes>

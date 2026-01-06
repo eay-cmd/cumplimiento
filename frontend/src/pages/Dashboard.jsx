@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 import { Bar } from 'react-chartjs-2';
 import {
     Chart as ChartJS,
@@ -32,7 +32,7 @@ export default function Dashboard() {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const response = await axios.get('http://localhost:8000/dashboard/stats');
+                const response = await api.get('/dashboard/stats');
                 setStats(response.data);
             } catch (error) {
                 console.error("Error fetching stats", error);

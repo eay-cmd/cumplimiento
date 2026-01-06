@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 
 export default function Settings() {
     const [minutes, setMinutes] = useState(30);
@@ -8,7 +8,7 @@ export default function Settings() {
     useEffect(() => {
         const fetchSettings = async () => {
             try {
-                const res = await axios.get('http://localhost:8000/settings/token-expire');
+                const res = await api.get('/settings/token-expire');
                 setMinutes(res.data.value);
             } catch (error) {
                 console.error("Error fetching settings", error);
@@ -19,7 +19,7 @@ export default function Settings() {
 
     const handleSave = async () => {
         try {
-            await axios.put('http://localhost:8000/settings/token-expire', { value: parseInt(minutes) });
+            await api.put('/settings/token-expire', { value: parseInt(minutes) });
             setMsg('Configuración guardada exitosamente.');
             setTimeout(() => setMsg(''), 3000);
         } catch (error) {

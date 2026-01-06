@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 
 import { FileText } from 'lucide-react';
 import TaskAttachmentsModal from './TaskAttachmentsModal';
@@ -32,7 +32,7 @@ export default function TaskDetailModal({ task, onClose, onUpdate, isGestor }) {
                 // but for fresh data, let's re-fetch the task specific data or endpoints.
                 // Current backend `get_task` returns logs. 
                 // We should re-fetch the task to get the latest logs including names.
-                const taskRes = await axios.get(`http://localhost:8000/tasks/${task.id}`);
+                const taskRes = await api.get(`/tasks/${task.id}`);
                 setLogs(taskRes.data.logs || []);
             } catch (error) {
                 console.error("Error fetching logs", error);
@@ -41,7 +41,7 @@ export default function TaskDetailModal({ task, onClose, onUpdate, isGestor }) {
             // Fetch Users if Gestor to populate dropdown
             if (isGestor) {
                 try {
-                    const usersRes = await axios.get('http://localhost:8000/users/');
+                    const usersRes = await api.get('/users/');
                     const filteredUsers = usersRes.data.filter(u => u.role_name !== 'admin');
                     setUsers(filteredUsers);
                 } catch (error) {
@@ -61,7 +61,7 @@ export default function TaskDetailModal({ task, onClose, onUpdate, isGestor }) {
         try {
             const fd = new FormData();
             fd.append('file', file);
-            await axios.post(`http://localhost:8000/tasks/${task.id}/deliverables`, fd);
+            await api.post(`/tasks/${task.id}/deliverables`, fd);
             alert("Archivo subido");
             onUpdate();
         } catch (e) {
@@ -72,7 +72,7 @@ export default function TaskDetailModal({ task, onClose, onUpdate, isGestor }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.put(`http://localhost:8000/tasks/${task.id}`, formData);
+            await api.put(`/tasks/${task.id}`, formData);
             onUpdate();
         } catch (error) {
             console.error(error);

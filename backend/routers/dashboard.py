@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-from .. import crud, models, database, auth
+import crud, models, database, auth
 
 router = APIRouter(
     prefix="/dashboard",

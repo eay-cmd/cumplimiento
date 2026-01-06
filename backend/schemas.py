@@ -159,3 +159,27 @@ class Cronograma(CronogramaBase):
 
 class SettingUpdate(BaseModel):
     value: int
+
+class AccessLogBase(BaseModel):
+    usuario_id: int
+    ip_address: str
+
+class AccessLogCreate(AccessLogBase):
+    pass
+
+class UserSimple(BaseModel):
+    id: int
+    username: str
+    role_name: str
+    
+    class Config:
+        from_attributes = True
+
+class AccessLog(AccessLogBase):
+    id: int
+    fecha: datetime
+    
+    usuario: Optional[UserSimple] = None
+    
+    class Config:
+        from_attributes = True
